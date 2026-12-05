@@ -677,5 +677,70 @@
     ],
     "topSeller": false,
     "datasheet": "https://extr-p-001.sitecorecontenthub.cloud/api/public/content/AP5022-Series-Access-Points?v=8648155d"
+  },
+  {
+    "id": "29",
+    "name": "ExtremeWireless AP3020/X",
+    "category": "Wireless",
+    "segment": "Campus / Enterprise",
+    "description": "Compact Wi-Fi 7 (802.11be) dual-radio indoor access point with 320 MHz channels, 4K-QAM, Multi-Link Operation (MLO), 2.5 GbE uplink, dual IoT radios (BLE/Zigbee/Thread), stateful L2-L7 DPI firewall, and Extreme Platform ONE Security enforcement. Available with internal (AP3020) or external (AP3020X) antennas and as a Universal World SKU.",
+    "specs": {
+      "standard": "Wi-Fi 7 (802.11be)",
+      "apRadioFeature": "Dual-radio 2x2:2, software-programmable, 320 MHz, 4K-QAM, MLO, CCF, multi-band 5/6 GHz filter, dual IoT radios (BLE, Zigbee, Thread)",
+      "operationModes": "2.4GHz + 5GHz | dual 5GHz | 5GHz + 6GHz | 2.4GHz + 6GHz (AP3020 only); 6GHz country-dependent",
+      "ports": "1x 100M/1G/2.5G Ethernet (PoE PD), 802.3az EEE",
+      "poe": "802.3af (fully functional, no USB power), 802.3at (fully functional with USB)"
+    },
+    "tags": [
+      "wireless",
+      "wifi7",
+      "ap",
+      "indoor",
+      "6ghz",
+      "dual-radio",
+      "mlo",
+      "iot",
+      "ztna",
+      "ccf",
+      "wpa3",
+      "campus",
+      "world-sku"
+    ],
+    "topSeller": true,
+    "datasheet": "https://extr-p-001.sitecorecontenthub.cloud/api/public/content/ap3020-series-access-points?v=0901f476",
+    "dataConfirmUrl": "https://www.extremenetworks.com/products/wi-fi-access-points/universal-aps-indoor/ap3020"
+  },
+  {
+    "id": "30",
+    "name": "ExtremeWireless AP3020W",
+    "category": "Wireless",
+    "segment": "Hospitality / Education / MDU",
+    "description": "Wi-Fi 7 (802.11be) wall-plate access point for hotel rooms, K-12 and higher-education dorms, and multi-dwelling units. Dual-radio 2x2:2 design with MLO, 2.5 GbE PoE uplink, three Gigabit downlink ports (one with PSE out for IoT devices, cameras and phones), RJ45 pass-through, dual IoT radios, Private Client Groups, and a stateful L2-L7 DPI firewall.",
+    "specs": {
+      "standard": "Wi-Fi 7 (802.11be)",
+      "apRadioFeature": "Dual-radio 2x2:2, software-programmable, 320 MHz, 4K-QAM, MLO, CCF, multi-band 5/6 GHz filter, dual IoT radios (BLE, Zigbee, Thread)",
+      "operationModes": "2.4GHz + 5GHz | 5GHz + 6GHz; 6GHz country-dependent",
+      "ports": "ETH0: 2.5G PoE PD uplink | ETH1: 1G with 15.4W PSE out | ETH2-3: 1G | 2x RJ45 pass-through",
+      "poe": "802.3af / 802.3at (no downlink PoE), 802.3bt (full capacity incl. PSE out), 12 VDC option",
+      "security": "Private Client Groups, stateful L2-L7 DPI firewall, PPSK, WIPS, VPN, WPA3"
+    },
+    "tags": [
+      "wireless",
+      "wifi7",
+      "ap",
+      "indoor",
+      "wall-plate",
+      "6ghz",
+      "dual-radio",
+      "mlo",
+      "iot",
+      "pse",
+      "hospitality",
+      "education",
+      "world-sku"
+    ],
+    "topSeller": false,
+    "datasheet": "https://extr-p-001.sitecorecontenthub.cloud/api/public/content/2697cb28f05f431785553ccfbc2e55a3?v=574afaf7",
+    "dataConfirmUrl": "https://www.extremenetworks.com/products/wi-fi-access-points/universal-aps-indoor/ap3020w"
   }
 ]
