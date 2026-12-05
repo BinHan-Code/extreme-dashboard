@@ -7,6 +7,8 @@ interface Product {
   specs: Record<string, string>;
   tags: string[];
   topSeller?: boolean;
+  featured?: boolean;
+  highlights?: string[];
   datasheet: string;
   dataConfirmUrl?: string;
 }
@@ -50,7 +52,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const [showDetails, setShowDetails] = useState(false);
   const specs = Object.entries(product.specs);
   return (
-    <div className={`bg-white dark:bg-gray-800 rounded-xl border shadow-sm hover:shadow-md transition-shadow flex flex-col relative ${
+    <div id={`product-${product.id}`} className={`bg-white dark:bg-gray-800 rounded-xl border shadow-sm hover:shadow-md transition-shadow flex flex-col relative scroll-mt-24 ${
       product.topSeller ? "border-[#6D1F7E]" : "border-gray-200 dark:border-gray-700"
     }`}>
       {product.topSeller && (
@@ -71,6 +73,17 @@ export default function ProductCard({ product }: { product: Product }) {
         <h2 className="font-semibold text-gray-900 dark:text-gray-100 text-sm leading-snug mb-3">
           {product.name}
         </h2>
+
+        {/* Key selling points stay visible on phones, outside the collapsed details */}
+        {product.highlights && (
+          <ul className="flex flex-wrap gap-1.5 mb-3">
+            {product.highlights.map((h) => (
+              <li key={h} className="inline-flex items-center gap-1 text-xs font-medium bg-purple-50 text-[#6D1F7E] dark:bg-purple-900/30 dark:text-purple-300 px-2 py-0.5 rounded-full">
+                <span aria-hidden="true">✓</span>{h}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">
           <span className="font-medium text-gray-600 dark:text-gray-300">{t.card_segment}</span>{" "}
