@@ -19,10 +19,16 @@ interface Product {
   specs: Record<string, string>;
   tags: string[];
   topSeller?: boolean;
+  featured?: boolean;
   datasheet: string;
 }
 
 const products = productsRaw as unknown as Product[];
+
+const featuredProduct = products.find((p) => p.featured);
+// Bump when the spotlight changes so people who dismissed the old one see the new one
+const SPOTLIGHT_ID = "ap3020";
+const SPOTLIGHT_STORAGE_KEY = "dismissedSpotlight";
 
 // Map URL param → category labels in JSON
 const CATEGORY_MAP: Record<string, string[]> = {
@@ -55,6 +61,9 @@ export default function CatalogClient({ categoryParam, qParam }: { categoryParam
   const [showMatrix, setShowMatrix] = useState(false);
   const [showAPMatrix, setShowAPMatrix] = useState(false);
   const [showCallout, setShowCallout] = useState(true);
+  // Starts visible so the banner is in the server HTML; hidden after mount if dismissed
+  const [showSpotlight, setShowSpotlight] = useState(true);
+  const spotlightPage = activeCategoryGroup === "" || activeCategoryGroup === "wireless";
   const showSwitchingButton = activeCategoryGroup === "switching" || activeCategoryGroup === "";
   const showAPButton = activeCategoryGroup === "wireless" || activeCategoryGroup === "";
   // One callout for the button group — two side-by-side callouts overlapped each other
@@ -70,6 +79,37 @@ export default function CatalogClient({ categoryParam, qParam }: { categoryParam
     setSelectedCategory("");
     setSelectedSegment("");
   }, [categoryParam, qParam]);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(SPOTLIGHT_STORAGE_KEY) === SPOTLIGHT_ID) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
+        setShowSpotlight(false);
+      }
+    } catch {
+      // Storage blocked: keep showing the banner
+    }
+  }, []);
+
+  function dismissSpotlight() {
+    setShowSpotlight(false);
+    try {
+      localStorage.setItem(SPOTLIGHT_STORAGE_KEY, SPOTLIGHT_ID);
+    } catch {
+      // Storage blocked: dismissal lasts for this visit only
+    }
+  }
+
+  function viewFeatured() {
+    if (!featuredProduct) return;
+    // Clear search and filters so the featured card is in the grid
+    setQuery("");
+    setSelectedCategory("");
+    setSelectedSegment("");
+    setTimeout(() => {
+      document.getElementById(`product-${featuredProduct.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+  }
 
   const fuse = useMemo(
     () => new Fuse(products, {
@@ -112,8 +152,9 @@ export default function CatalogClient({ categoryParam, qParam }: { categoryParam
       list = list.filter((p) => p.segment === selectedSegment);
     }
 
-    // Top sellers first
-    return [...list].sort((a, b) => (b.topSeller ? 1 : 0) - (a.topSeller ? 1 : 0));
+    // Featured first, then top sellers
+    const rank = (p: Product) => (p.featured ? 2 : 0) + (p.topSeller ? 1 : 0);
+    return [...list].sort((a, b) => rank(b) - rank(a));
   }, [query, selectedCategory, selectedSegment, activeCategoryGroup, fuse]);
 
   return (
@@ -184,6 +225,43 @@ export default function CatalogClient({ categoryParam, qParam }: { categoryParam
           </div>
         )}
       </div>
+
+      {/* Featured product spotlight — full catalog and Wireless only */}
+      {spotlightPage && showSpotlight && featuredProduct && (
+        <div className="relative mb-6 rounded-xl bg-gradient-to-r from-[#6D1F7E] to-[#1F4F7E] text-white shadow-md p-4 pr-10 sm:p-5 sm:pr-12">
+          <button
+            onClick={dismissSpotlight}
+            className="absolute top-3 right-3 text-white/70 hover:text-white"
+            aria-label={t.spotlight_dismiss}
+          >
+            ✕
+          </button>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <div className="flex-1">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="text-xs font-bold uppercase tracking-wide bg-white text-[#6D1F7E] px-2 py-0.5 rounded-full">
+                  {t.spotlight_badge}
+                </span>
+                <h2 className="text-lg font-bold break-keep">{t.spotlight_title}</h2>
+              </div>
+              <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-1 text-sm">
+                {t.spotlight_points.map((point) => (
+                  <li key={point} className="flex items-center gap-1.5 break-keep">
+                    <span aria-hidden="true" className="text-green-300">✓</span>{point}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-white/70 mt-2">{t.spotlight_note}</p>
+            </div>
+            <button
+              onClick={viewFeatured}
+              className="self-start sm:self-center shrink-0 px-4 py-2 rounded-lg bg-white text-[#6D1F7E] text-sm font-semibold hover:bg-purple-50 transition-colors shadow-sm"
+            >
+              {t.spotlight_cta}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Search + Filters */}
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
