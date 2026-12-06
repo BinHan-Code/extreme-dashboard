@@ -778,5 +778,36 @@
     ],
     "topSeller": false,
     "datasheet": "https://www.extremenetworks.com/resources/solution-brief/extreme-multi-beam-wireless"
+  },
+  {
+    "id": "33",
+    "name": "Extreme AirDefense",
+    "category": "On Premises Management",
+    "segment": "Enterprise / Wireless Security",
+    "description": "Wireless intrusion prevention system (WIPS) that monitors the airwaves 24x7 using Extreme access points as sensors. Detects and automatically terminates rogue devices, locates them on a floorplan, enforces policy with instant alerts, and provides advanced forensics and built-in compliance reporting for PCI-DSS, HIPAA, Sarbanes-Oxley and GLBA.",
+    "specs": {
+      "deployment": "On-premises hardware or virtual security appliance",
+      "sensors": "Extreme APs as dedicated sensors (whole AP or one radio) or in radio-share mode; 802.11a/b/g/n/ac/ax, 2.4 and 5 GHz",
+      "threatDetection": "Threat detection library, rogue detection with automatic termination, anomalous behavior detection, WPA3-SAE and OWE device detection",
+      "forensics": "Advanced Forensics: historical association, traffic and channel analysis, location tracking with roam trajectories; 300+ data points per device per minute",
+      "compliance": "PCI-DSS, HIPAA, Sarbanes-Oxley, GLBA; security, infrastructure, inventory and compliance reports plus a report builder",
+      "tools": "Live View (25+ visualizations, packet capture and decode), Wireless Vulnerability Assessment, alarm actions via email, syslog, SNMP, remote packet capture and spectrum analysis",
+      "licensing": "Reporting requires the WIP License; forensics requires the Advanced Forensics License"
+    },
+    "tags": [
+      "security",
+      "wips",
+      "wireless",
+      "rogue-detection",
+      "compliance",
+      "pci",
+      "forensics",
+      "on-premises",
+      "management",
+      "enterprise"
+    ],
+    "topSeller": false,
+    "datasheet": "https://extr-p-001.sitecorecontenthub.cloud/api/public/content/8b417f80945b4a479e390c92eb0cbc45?v=f13d1662",
+    "dataConfirmUrl": "https://www.extremenetworks.com/products/network-access-control/extreme-airdefense/extreme-airdefense"
   }
 ]
