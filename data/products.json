@@ -749,5 +749,34 @@
     "topSeller": false,
     "datasheet": "https://extr-p-001.sitecorecontenthub.cloud/api/public/content/2697cb28f05f431785553ccfbc2e55a3?v=574afaf7",
     "dataConfirmUrl": "https://www.extremenetworks.com/products/wi-fi-access-points/universal-aps-indoor/ap3020w"
+  },
+  {
+    "id": "32",
+    "name": "Extreme Multi-Beam Wireless",
+    "category": "Wireless",
+    "segment": "Stadium / Large Venue",
+    "description": "Wi-Fi 7 stadium solution that combines MatSing lens antennas with sixteen AP5022FX access points to create the industry's first 16-sector directional antenna system. Each AP serves its own RF sector from a centralized overhead position above the seating bowl, so capacity can be aimed where fans sit while reducing cabling and installation work. Complements Extreme's under-seat and directional AP designs.",
+    "specs": {
+      "standard": "Wi-Fi 7 (802.11be)",
+      "sectors": "16 independently served RF sectors, one-to-one AP-to-sector",
+      "accessPoints": "16x AP5022FX (external-antenna Wi-Fi 7)",
+      "antenna": "MatSing lens antenna (exclusive partnership)",
+      "deployment": "Centralized overhead architecture above the stadium bowl",
+      "availability": "Calendar Q4 2026; first deployment: Tennessee Titans, Nissan Stadium (opening spring 2027)"
+    },
+    "tags": [
+      "wireless",
+      "wifi7",
+      "stadium",
+      "high-density",
+      "multi-beam",
+      "lens-antenna",
+      "matsing",
+      "ap5022fx",
+      "venue",
+      "outdoor"
+    ],
+    "topSeller": false,
+    "datasheet": "https://www.extremenetworks.com/resources/solution-brief/extreme-multi-beam-wireless"
   }
 ]
