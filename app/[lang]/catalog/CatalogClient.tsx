@@ -29,6 +29,8 @@ const featuredProduct = products.find((p) => p.featured);
 // Bump when the spotlight changes so people who dismissed the old one see the new one
 const SPOTLIGHT_ID = "ap3020";
 const SPOTLIGHT_STORAGE_KEY = "dismissedSpotlight";
+const SPOTLIGHT_DATASHEET_URL =
+  "https://extr-p-001.sitecorecontenthub.cloud/api/public/content/ap3020-series-access-points?v=0901f476";
 
 // Map URL param → category labels in JSON
 const CATEGORY_MAP: Record<string, string[]> = {
@@ -98,17 +100,6 @@ export default function CatalogClient({ categoryParam, qParam }: { categoryParam
     } catch {
       // Storage blocked: dismissal lasts for this visit only
     }
-  }
-
-  function viewFeatured() {
-    if (!featuredProduct) return;
-    // Clear search and filters so the featured card is in the grid
-    setQuery("");
-    setSelectedCategory("");
-    setSelectedSegment("");
-    setTimeout(() => {
-      document.getElementById(`product-${featuredProduct.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 0);
   }
 
   const fuse = useMemo(
@@ -253,12 +244,14 @@ export default function CatalogClient({ categoryParam, qParam }: { categoryParam
               </ul>
               <p className="text-xs text-white/70 mt-2">{t.spotlight_note}</p>
             </div>
-            <button
-              onClick={viewFeatured}
+            <a
+              href={SPOTLIGHT_DATASHEET_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="self-start sm:self-center shrink-0 px-4 py-2 rounded-lg bg-white text-[#6D1F7E] text-sm font-semibold hover:bg-purple-50 transition-colors shadow-sm"
             >
               {t.spotlight_cta}
-            </button>
+            </a>
           </div>
         </div>
       )}
